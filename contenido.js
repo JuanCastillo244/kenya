@@ -175,14 +175,14 @@ window.CONTENIDO = {
       "titulo": "Levitating",
       "artista": "Dua Lipa",
       "link": "https://open.spotify.com/track/39LLxExYz6ewLAcYrzQQyP",
-      "porque": "Contigo ando flotando, literal."
+      "porque": "Gracias por hacerme sentir amor."
     },
     {
       "titulo": "I Really Want to Stay at Your House",
       "artista": "Rosa Walton",
       "buscar": "I Really Want to Stay at Your House",
       "link": "https://open.spotify.com/track/7mykoq6R3BArsSpNDjFQTm",
-      "porque": "Como David y Lucy, pero con final feliz.",
+      "porque": "Yo haría lo que hiciera falta para llevarte a la luna, no necesito que lo entiendas, solo que lo sepas panqueshito.",
       "pais": "US"
     },
     {
@@ -190,7 +190,7 @@ window.CONTENIDO = {
       "artista": "Stromae y Pomme",
       "buscar": "Stromae Pomme Ma Meilleure Ennemie",
       "link": "https://open.spotify.com/track/4lriIG2vNqwDWzOj2I9rtj",
-      "porque": "Para bailarla como Jinx y Ekko."
+      "porque": "Si yo hubiera sido Ekko y tu hubieras sido Jinx, yo si me quedaba contigo."
     },
     {
       "titulo": "Por ti",
@@ -221,7 +221,7 @@ window.CONTENIDO = {
   "notitas": [
     "Me encanta cómo te ríes de tus propios chistes",
     "Gracias por las llamadas de cada noche",
-    "Eres mi persona favorita para no hacer nada",
+    "Eres mi persona favorita para no hacer nada y hacer todo",
     "Todavía me pongo nervioso cuando llegas",
     "Tus abrazos arreglan semanas enteras",
     "Hay que comer chuchi"
