@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f8bfd3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23ff3d7f%27 d=%27M12 21C5 16 2 12.5 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 3.9-3 7.4-10 12.4Z%27/%3E%3C/svg%3E">
+<title>Para Kenya</title>
+<meta name="claude:search" content="Una página de regalo romántica en tonos rosa, hecha como un álbum de recortes. Tiene un collage de fotos tipo polaroid, galerías que se abren en grande, portadas de álbum que al tocarlas reproducen un fragmento de la canción junto a un tocadiscos que gira, sobres de cartas para abrir en distintos momentos y notitas adhesivas. Es como una carta de amor digital o scrapbook de aniversario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#f8bfd3;--paper:#fff4f8;--soft:#fcdbe7;--ink:#4a0d2a;--mute:#8a3d5f;--deep:#7d1747;--hot:#ff3d7f;--hand:"Caveat",cursive;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+h2{font:400 clamp(36px,5.4vw,56px)/1.05 var(--serif);margin:0 0 6px}
+h2 i{font-style:italic}
+.sub{font:600 26px/1.2 var(--hand);color:var(--mute);margin:0 0 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:18px max(5vw,16px) 0;max-width:calc(1180px + 10vw);margin-inline:auto}
+nav b{font:400 30px/1 var(--serif);font-style:italic;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;border-bottom:2px solid transparent}
+@media(hover:hover){nav a:hover{border-color:var(--hot)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(24px,4vw,48px)}
+.hero .hola{font:700 32px/1 var(--hand);color:var(--deep);margin:0 0 4px;transform:rotate(-3deg);transform-origin:left}
+.hero h1{font:400 clamp(84px,15vw,184px)/.88 var(--serif);margin:0;letter-spacing:-.02em}
+.hero h1 + p{font:400 clamp(26px,3.2vw,38px)/1.1 var(--serif);font-style:italic;margin:14px 0 22px;max-width:16ch}
+.cuenta{display:inline-flex;align-items:baseline;gap:10px;background:var(--paper);padding:10px 18px 8px;border-radius:999px;margin:0 0 20px}
+.cuenta strong{font:400 40px/1 var(--serif);color:var(--hot)}
+.cuenta span{font:600 24px/1 var(--hand)}
+.hero .intro{max-width:46ch;margin:0;font-size:17px}
+.nota-ej{font-size:13px;color:var(--mute);margin:18px 0 0}
+.collage{position:relative;aspect-ratio:1/1.02;width:100%;max-width:560px;justify-self:center}
+.collage::before{content:"";position:absolute;inset:8% 6% 4% 10%;border-radius:50%;background:var(--soft)}
+.collage .pol{position:absolute;width:52%}
+.collage .pol:nth-of-type(1){left:2%;top:7%;--r:-7deg}
+.collage .pol:nth-of-type(2){right:0;top:0;width:47%;--r:6deg}
+.collage .pol:nth-of-type(3){left:25%;bottom:0;width:50%;--r:-1.5deg;z-index:2}
+.doodle{position:absolute;right:2%;bottom:10%;width:22%;z-index:3;color:var(--hot)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);row-gap:0}.hero>div:first-child{display:contents}.collage{order:2;max-width:400px;margin:4px 0 30px}.cuenta,.intro,.nota-ej{order:3}.cuenta{justify-self:start}}
+@media(max-width:480px){nav{gap:2px 16px;font-size:15px}nav b{font-size:26px;flex-basis:100%;margin-bottom:-4px}.hero .hola{font-size:28px}}
+</style>
+
+<nav aria-label="Secciones">
+  <b>K &amp; J</b>
+  <a href="#fotos">Fotos</a>
+  <a href="#canciones">Canciones</a>
+  <a href="#cartas">Cartas</a>
+  <a href="#notitas">Notitas</a>
+</nav>
+
+<header class="band" style="padding-top:0">
+  <div class="in hero">
+    <div>
+      <p class="hola">para mi niña bonita</p>
+      <h1 id="para">Kenya</h1>
+      <p id="frase">Lo mejor de mi año tiene tu nombre</p>
+      <p class="cuenta" id="cuenta"><strong id="dias">0</strong><span>días contigo</span></p>
+      <p class="intro" id="intro"></p>
+      <p class="nota-ej" id="ej">Pies de foto, cartas y notitas de ejemplo: todo se cambia en contenido.js</p>
+    </div>
+    <div class="collage" id="collage">
+      <svg class="doodle" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 84C22 64 10 48 14 32c4-15 22-20 33-6 3 4 3 4 6 0 11-14 30-9 33 6 4 17-9 33-36 52Z"/><path d="M8 18l7 5M20 6l2 8M88 14l-7 5" stroke-width="3"/></svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.pol{display:block;background:#fff;padding:10px 10px 0;border:0;border-radius:3px;box-shadow:0 1px 0 rgba(74,13,42,.08),0 14px 24px -12px rgba(74,13,42,.45);transform:rotate(var(--r,0deg));transition:transform .25s;text-align:center;position:relative;color:#4a0d2a}
+.pol::before{content:"";position:absolute;left:50%;top:-11px;width:76px;height:24px;margin-left:-38px;background:rgba(255,183,208,.78);transform:rotate(calc(var(--r,0deg) * -1.6));z-index:2}
+@media(hover:hover){.pol:hover{transform:rotate(0) scale(1.03);z-index:5}}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--t,#f6a3c0) repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 12px,transparent 12px 24px);display:grid;place-items:center}
+.ph img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ph span{font:700 22px/1 var(--hand);color:#fff;display:grid;gap:4px;text-align:center;padding:8px}
+.ph small{font:13px/1.2 "Figtree",sans-serif;opacity:.85}
+.pol .cap{display:block;font:600 21px/1.1 var(--hand);padding:10px 4px 14px;min-height:46px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+#tabs button{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+#tabs button b{font-weight:400;opacity:.6;margin-left:4px}
+#tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:40px 28px}
+@media(max-width:560px){#muro{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.pol .cap{font-size:18px}}
+.fotos{background:var(--paper)}
+</style>
+
+<section class="band fotos" id="fotos">
+  <div class="in">
+    <h2>Nuestro año en <i>fotos</i></h2>
+    <p class="sub">tócalas para verlas en grande</p>
+    <div id="tabs" role="tablist" aria-label="Galerías"></div>
+    <div id="muro"></div>
+  </div>
+</section>
+
+<style>
+.musica{background:var(--deep);color:#ffe3ee}
+.musica .sub{color:#ffb3cf}
+.musica .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.izq{position:sticky;top:24px}
+@media(max-width:820px){.musica .grid{grid-template-columns:minmax(0,1fr)}.izq{position:static}.tocadiscos{max-width:330px;margin-inline:auto}}
+.tocadiscos{width:100%;max-width:520px;display:block}
+#rec{transform-box:view-box;transform-origin:170px 165px;animation:gira 1.9s linear infinite;animation-play-state:paused}
+#arm{transform-box:view-box;transform-origin:342px 70px;transform:rotate(-24deg);transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.play #rec{animation-play-state:running}.play #arm{transform:rotate(0)}
+@keyframes gira{to{transform:rotate(360deg)}}
+#ahora{font:700 26px/1.2 var(--hand);margin:14px 0 10px;color:#ffb3cf}
+.barra{height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+#prog{display:block;height:100%;width:0;background:var(--hot);transition:width .25s linear}
+#links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;font-size:15px}
+#links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--hot);color:#fff;font-weight:700;text-decoration:none}
+#links a + a{background:rgba(255,255,255,.12)}
+#links span{opacity:.85}
+#portadas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:30px 22px}
+.port{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}
+.cov{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle,#ffe3ee 0 3%,var(--t) 4% 24%,#1a0810 25%),repeating-radial-gradient(circle,#1a0810 0 3px,#2e1220 3px 5px);box-shadow:0 18px 26px -14px rgba(0,0,0,.6);transition:transform .25s}
+.cov img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.ft{position:absolute;left:10px;right:62px;bottom:12px;font:700 19px/1 var(--hand);color:#ffd0e1}
+.pl{position:absolute;z-index:2;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.pl::before{content:"";position:absolute;left:18px;top:14px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent var(--deep)}
+.port.on .pl::before{left:16px;top:15px;width:5px;height:16px;border:0;background:var(--deep);box-shadow:9px 0 0 var(--deep)}
+@media(hover:hover){.port:hover .cov{transform:translateY(-4px) rotate(-1deg)}}
+.port.on .cov{outline:4px solid var(--hot);outline-offset:4px}
+.port b{display:block;font-size:17px;margin-top:12px;line-height:1.25}
+.port em{font-style:normal;opacity:.75;font-size:15px}
+#portadas q{display:block;font:600 20px/1.12 var(--hand);margin-top:6px;quotes:none;color:#ffb3cf}
+</style>
+
+<section class="band musica" id="canciones">
+  <div class="in">
+    <h2>Canciones que me <i>recuerdan a ti</i></h2>
+    <p class="sub">toca una portada y suena su mejor parte</p>
+    <div class="grid">
+      <div class="izq">
+        <svg class="tocadiscos" id="td" viewBox="0 0 400 320" role="img" aria-label="Tocadiscos">
+          <ellipse cx="200" cy="306" rx="178" ry="10" fill="#4d0c2b"/>
+          <rect x="12" y="22" width="376" height="276" rx="30" fill="#f39abb"/>
+          <rect x="12" y="22" width="376" height="276" rx="30" fill="none" stroke="#ffd0e1" stroke-width="3" stroke-dasharray="0 0" opacity=".7"/>
+          <path d="M42 24h316" stroke="#ffd7e5" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="170" cy="168" r="124" fill="#d9729a"/>
+          <circle cx="170" cy="165" r="120" fill="#3a1424"/>
+          <g id="rec">
+            <circle cx="170" cy="165" r="112" fill="#1c0a12"/>
+            <g fill="none" stroke="#3b1a2a" stroke-width="1.5"><circle cx="170" cy="165" r="102"/><circle cx="170" cy="165" r="92"/><circle cx="170" cy="165" r="80"/><circle cx="170" cy="165" r="68"/><circle cx="170" cy="165" r="56"/></g>
+            <path d="M88 110a100 100 0 0 1 60-44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="170" cy="165" r="38" fill="#ff3d7f"/>
+            <text id="recT" x="170" y="160" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="15" fill="#fff">para Kenya</text>
+            <text x="170" y="182" text-anchor="middle" font-family="Caveat, cursive" font-size="12" fill="#ffd0e1">lado A</text>
+            <clipPath id="lab"><circle cx="170" cy="165" r="38"/></clipPath>
+            <image id="recImg" x="132" y="127" width="76" height="76" clip-path="url(#lab)" preserveAspectRatio="xMidYMid slice"/>
+            <circle cx="170" cy="165" r="4" fill="#f39abb"/>
+          </g>
+          <g id="arm">
+            <circle cx="342" cy="70" r="20" fill="#fff4f8"/>
+            <circle cx="342" cy="70" r="8" fill="#d9729a"/>
+            <path d="M342 70 L318 182 L262 206" fill="none" stroke="#fff4f8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="244" y="196" width="26" height="18" rx="4" transform="rotate(-24 257 205)" fill="#ff3d7f"/>
+          </g>
+          <circle cx="346" cy="250" r="13" fill="#fff4f8"/><circle cx="346" cy="250" r="5" fill="#d9729a"/>
+          <text x="312" y="256" text-anchor="end" font-family="Caveat, cursive" font-size="18" font-weight="700" fill="#7d1747">33</text>
+        </svg>
+        <p id="ahora">elige una canción</p>
+        <div class="barra"><i id="prog"></i></div>
+        <div id="links"></div>
+      </div>
+      <ul id="portadas"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.cartas{background:var(--bg)}
+#sobres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px}
+@media(max-width:560px){#sobres{gap:20px}.sobre{aspect-ratio:2/1}.lbl{font-size:25px}}
+.sobre{position:relative;aspect-ratio:3/2;border:0;border-radius:8px;background:#ffe0ea;overflow:hidden;box-shadow:0 16px 26px -16px rgba(74,13,42,.55);transition:transform .25s;text-align:left;color:#4a0d2a}
+.sobre:nth-child(odd){transform:rotate(-1.4deg)}.sobre:nth-child(even){transform:rotate(1.2deg)}
+@media(hover:hover){.sobre:hover{transform:translateY(-4px) rotate(0)}}
+.sobre::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#f6bfd2 50%) left bottom/50% 62% no-repeat,linear-gradient(to top left,transparent 49.6%,#f6bfd2 50%) right bottom/50% 62% no-repeat;transform:scaleY(-1)}
+.solapa{position:absolute;inset:0 0 auto;height:60%;background:#f39abb;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2;transition:transform .4s;transform-origin:top}
+.sello{position:absolute;left:50%;top:60%;width:42px;height:42px;margin:-24px 0 0 -21px;border-radius:50%;background:var(--hot);z-index:3;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,61,127,.25)}
+.sello svg{width:20px;fill:#fff}
+.lbl{position:absolute;left:14px;right:14px;bottom:10px;z-index:3;font:700 23px/1.05 var(--hand)}
+.leida .solapa{transform:scaleY(.86)}
+.leida .sello{background:#c8577f}
+.leida .lbl::after{content:" · ya la leíste";font:600 13px "Figtree",sans-serif;opacity:.7}
+</style>
+
+<section class="band cartas" id="cartas">
+  <div class="in">
+    <h2>Cartas para <i>abrir cuando…</i></h2>
+    <p class="sub">cada una tiene su momento, no hagas trampa</p>
+    <div id="sobres"></div>
+  </div>
+</section>
+
+<style>
+.notas{background:var(--soft)}
+#notas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:26px}
+@media(max-width:560px){#notas{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}#notas li{font-size:21px;padding:26px 12px 12px}}
+#notas li{background:var(--t);color:#4a0d2a;aspect-ratio:1;padding:22px 18px;font:700 26px/1.08 var(--hand);transform:rotate(var(--r));box-shadow:0 12px 18px -12px rgba(74,13,42,.5);display:flex;align-items:center;position:relative}
+#notas li::before{content:"";position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+</style>
+
+<section class="band notas" id="notitas">
+  <div class="in">
+    <h2>Cositas que <i>pienso de ti</i></h2>
+    <p class="sub">pegadas en mi refri imaginario</p>
+    <ul id="notas"></ul>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#ffe3ee;text-align:center}
+footer p{font:700 clamp(30px,4.4vw,46px)/1.1 var(--hand);max-width:24ch;margin:0 auto 14px}
+footer .firma{font:400 italic 34px/1 var(--serif);color:#ffb3cf}
+footer small{display:block;margin-top:28px;font-size:13px;opacity:.7}
+</style>
+
+<footer class="band">
+  <p id="despedida">Feliz Navidad, mi amor.</p>
+  <div class="firma" id="firma">— Juan</div>
+  <small>Hecho a mano para ti · Navidad 2026</small>
+</footer>
+
+<style>
+#mini{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:grid;grid-template-columns:50px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:7px 7px 7px 8px;border-radius:999px;background:#4a0d2a;color:#ffe3ee;box-shadow:0 14px 30px rgba(43,8,24,.45);transform:translateY(160%);transition:transform .35s}
+#mini.ver{transform:none}
+@media(min-width:821px){#mini{display:none}}
+@media(max-width:820px){body.con-mini{padding-bottom:84px}}
+#miniVin{position:relative;width:50px;height:50px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffe3ee 0 6%,#ff3d7f 7% 34%,#1a0810 35%)}
+#miniVin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#miniVin::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#4a0d2a}
+#mini.suena #miniVin{animation:gira 3s linear infinite}
+#miniTx{border:0;background:none;padding:0;text-align:left;min-width:0}
+#miniTx b,#miniTx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniTx b{font-size:15px}#miniTx span{font-size:13px;opacity:.75}
+#miniBarra{height:3px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:5px;overflow:hidden}
+#miniP{display:block;height:100%;width:0;background:#ff3d7f}
+#miniB{position:relative;width:48px;height:48px;border-radius:50%;border:0;background:#ff3d7f}
+#miniB::before{content:"";position:absolute;left:18px;top:15px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #fff}
+#mini.suena #miniB::before{left:16px;top:16px;width:5px;height:16px;border:0;background:#fff;box-shadow:9px 0 0 #fff}
+</style>
+
+<div id="mini" aria-live="polite">
+  <div id="miniVin"><img alt="" hidden></div>
+  <button id="miniTx" aria-label="Ir a las canciones"><b id="miniT"></b><span id="miniA"></span><div id="miniBarra"><i id="miniP"></i></div></button>
+  <button id="miniB" aria-label="Pausar o reproducir"></button>
+</div>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,880px);width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(43,8,24,.82)}
+.x{position:absolute;top:-6px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#4a0d2a;font-size:24px;line-height:1;z-index:4}
+#caja .marco{background:#fff;padding:14px 14px 0;border-radius:4px;margin-top:44px;color:#4a0d2a}
+#caja .ph{aspect-ratio:auto;height:min(68vh,640px);height:min(66dvh,640px)}
+body:has(dialog[open]){overflow:hidden}
+#caja .ph img{object-fit:contain;background:#1c0a12}
+#caja .pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 12px}
+#cajaPie{font:700 26px/1.1 var(--hand)}
+#caja .pie button{width:44px;height:44px;border-radius:50%;border:2px solid #4a0d2a;background:#fff;font-size:20px;flex:none}
+#cajaN{font-size:13px;opacity:.7;white-space:nowrap}
+#carta{max-width:min(92vw,620px)}
+#carta .hoja{margin-top:44px;background:#fffafc repeating-linear-gradient(transparent 0 37px,#f3c0d2 37px 38px);background-position:0 18px;padding:28px clamp(20px,5vw,44px) 30px;border-radius:6px;color:#4a0d2a;max-height:78vh;overflow:auto;border-left:3px solid #ff9cbb}
+#cartaT{font:400 italic 30px/1.1 var(--serif);margin:0 0 14px;color:#7d1747}
+#cartaX{font:600 27px/38px var(--hand);white-space:pre-line;margin:0}
+#cartaDe{font:700 30px/38px var(--hand);text-align:right;color:#ff3d7f;margin:10px 0 0}
+</style>
+
+<dialog id="caja" aria-label="Foto en grande">
+  <button class="x" data-cerrar aria-label="Cerrar">×</button>
+  <div class="marco">
+    <div id="cajaFoto"></div>
+    <div class="pie">
+      <button id="ant" aria-label="Foto anterior">‹</button>
+      <div style="text-align:center"><div id="cajaPie"></div><div id="cajaN"></div></div>
+      <button id="sig" aria-label="Foto siguiente">›</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="carta" aria-label="Carta">
+  <button class="x" data-cerrar aria-label="Cerrar">×</button>
+  <div class="hoja">
+    <h3 id="cartaT"></h3>
+    <p id="cartaX"></p>
+    <p id="cartaDe"></p>
+  </div>
+</dialog>
+
+<script src="contenido.js"></script>
+<script>
+{
+  const C = window.CONTENIDO || {};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tonos = ['#f28db2','#f6a9c4','#e9779f','#f9bfd3','#ee93b5'];
+  const giros = [-3, 2.5, -1.5, 3, -2.5, 1.5];
+  const gal = (C.galerias || []).filter(x => x && x.fotos && x.fotos.length);
+  const canciones = C.canciones || [];
+  const corazon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 3.9-3 7.4-10 12.4Z"/></svg>';
+
+  // si una foto no existe todavía, se queda el marco rosa con el aviso
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+
+  // ---------- portada ----------
+  if (C.para) { $('#para').textContent = C.para; $('#recT').textContent = 'para ' + C.para; }
+  if (C.frase) $('#frase').textContent = C.frase;
+  $('#intro').textContent = C.intro || '';
+  $('#ej').hidden = !C.ejemplo;
+  if (C.desde) {
+    const [y, m, d] = String(C.desde).split('-').map(Number);
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const dias = Math.round((hoy - new Date(y, m - 1, d)) / 864e5);
+    if (dias >= 0) $('#dias').textContent = dias.toLocaleString('es-MX'); else $('#cuenta').hidden = true;
+  } else $('#cuenta').hidden = true;
+
+  const marco = (f, i) => `<div class="ph" style="--t:${tonos[i % 5]}"><img src="${esc(f.src)}" alt="${esc(f.pie)}" loading="lazy"><span>tu foto aquí<small>${esc(f.src)}</small></span></div>`;
+  const polaroid = (f, i, attr) => `<button class="pol" style="--r:${giros[i % 6]}deg" ${attr}>${marco(f, i)}<span class="cap">${esc(f.pie)}</span></button>`;
+
+  if (gal[0]) $('#collage').insertAdjacentHTML('afterbegin', gal[0].fotos.slice(0, 3).map((f, i) => polaroid(f, i, `data-h="${i}"`)).join(''));
+  $('#collage').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) { g = 0; pintaGal(); abrir(+b.dataset.h); } });
+
+  // ---------- galerías ----------
+  let g = 0, k = 0;
+  const pintaGal = () => {
+    $('#tabs').innerHTML = gal.length > 1 ? gal.map((x, i) => `<button role="tab" aria-selected="${i === g}" data-g="${i}">${esc(x.titulo)}<b>${x.fotos.length}</b></button>`).join('') : '';
+    $('#muro').innerHTML = gal[g] ? gal[g].fotos.map((f, i) => polaroid(f, i, `data-i="${i}"`)).join('') : '';
+  };
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { g = +b.dataset.g; pintaGal(); } });
+  $('#muro').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) abrir(+b.dataset.i); });
+
+  const caja = $('#caja');
+  const muestra = () => {
+    const fs = gal[g].fotos, f = fs[k];
+    $('#cajaFoto').innerHTML = marco(f, k);
+    $('#cajaPie').textContent = f.pie || '';
+    $('#cajaN').textContent = `${k + 1} de ${fs.length}`;
+  };
+  const mueve = d => { const n = gal[g].fotos.length; k = (k + d + n) % n; muestra(); };
+  const abrir = i => { k = i; muestra(); caja.showModal(); };
+  $('#ant').addEventListener('click', () => mueve(-1));
+  $('#sig').addEventListener('click', () => mueve(1));
+  caja.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mueve(-1); if (e.key === 'ArrowRight') mueve(1); });
+  let x0 = null;
+  caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  caja.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mueve(dx < 0 ? 1 : -1); x0 = null; });
+  pintaGal();
+
+  // ---------- canciones ----------
+  // La portada y el fragmento de 30 segundos (Apple elige la parte más reconocible, casi
+  // siempre el coro) vienen del buscador público de iTunes cuando la página está en internet
+  // o abierta desde tu compu. Si no se pueden cargar, queda un disco rosa y el link a Spotify.
+  const spot = c => c.link || 'https://open.spotify.com/search/' + encodeURIComponent(`${c.titulo} ${c.artista}`);
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+  const corto = t => t.length > 16 ? t.slice(0, 15) + '…' : t;
+  const datos = [];
+
+  $('#portadas').innerHTML = canciones.map((c, i) => `<li><button class="port" data-c="${i}" aria-label="Escuchar ${esc(c.titulo)}"><span class="cov" style="--t:${tonos[i % 5]}"><span class="ft">${esc(c.titulo)}</span><i class="pl" aria-hidden="true"></i></span><b>${esc(c.titulo)}</b><em>${esc(c.artista)}</em></button>${c.porque ? `<q>${esc(c.porque)}</q>` : ''}</li>`).join('');
+
+  const itunes = (c, i) => new Promise(res => {
+    const cb = '__cancion' + i, s = document.createElement('script');
+    let listo = false;
+    const fin = r => { if (listo) return; listo = true; window[cb] = () => {}; s.remove(); res(r); };
+    window[cb] = d => {
+      // elige la versión original: mismo título y artista, sin remix ni en vivo
+      const rs = (d && d.results) || [], t = norm(c.titulo), a = norm(c.artista).split(' ')[0];
+      const extra = /remix|mix|live|en vivo|acustic|acoustic|version|instrumental|karaoke|sped|slowed/;
+      const puntos = r => {
+        const n = norm(r.trackName), base = norm(String(r.trackName).replace(/[\(\[].*$/, ''));
+        return (base === t ? 6 : n.startsWith(t) ? 3 : n.includes(t) ? 1 : 0) + (norm(r.artistName).includes(a) ? 4 : 0) - (extra.test(n) && !extra.test(t) ? 5 : 0);
+      };
+      fin(rs.map(r => [puntos(r), r]).sort((x, y) => y[0] - x[0])[0]?.[1] || null);
+    };
+    s.onerror = () => fin(null);
+    setTimeout(() => fin(null), 9000);
+    s.src = 'https://itunes.apple.com/search?' + new URLSearchParams({ term: c.buscar || `${c.artista} ${c.titulo}`, entity: 'song', limit: '10', country: C.pais || 'MX', callback: cb });
+    document.body.appendChild(s);
+  });
+  canciones.forEach((c, i) => itunes(c, i).then(r => {
+    if (!r) return;
+    const d = datos[i] = { art: String(r.artworkUrl100 || '').replace('100x100bb', '600x600bb'), prev: r.previewUrl || '', apple: r.trackViewUrl || '' };
+    if (d.art) { const im = new Image(); im.alt = 'Portada de ' + c.titulo; im.src = d.art; document.querySelector(`[data-c="${i}"] .cov`).prepend(im); }
+  }));
+
+  const audio = new Audio();
+  let cur = -1;
+  const pinta = () => {
+    const suena = cur >= 0 && !audio.paused;
+    document.querySelectorAll('.port').forEach(b => b.classList.toggle('on', suena && +b.dataset.c === cur));
+    $('#td').classList.toggle('play', suena);
+    const hay = !!(datos[cur] && datos[cur].prev);
+    $('#mini').classList.toggle('ver', hay);
+    $('#mini').classList.toggle('suena', suena);
+    document.body.classList.toggle('con-mini', hay);
+  };
+  audio.addEventListener('play', pinta);
+  audio.addEventListener('pause', pinta);
+  audio.addEventListener('ended', () => { $('#prog').style.width = $('#miniP').style.width = '0%'; pinta(); });
+  audio.addEventListener('timeupdate', () => { if (audio.duration) $('#prog').style.width = $('#miniP').style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+  $('#miniB').addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+  $('#miniTx').addEventListener('click', () => $('#canciones').scrollIntoView({ behavior: 'smooth' }));
+
+  $('#portadas').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    const i = +b.dataset.c, c = canciones[i], d = datos[i];
+    if (i === cur && d && d.prev) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return; }
+    cur = i;
+    $('#recT').textContent = corto(c.titulo);
+    $('#recImg').setAttribute('href', (d && d.art) || '');
+    $('#ahora').textContent = `${c.titulo} · ${c.artista}`;
+    $('#prog').style.width = $('#miniP').style.width = '0%';
+    $('#miniT').textContent = c.titulo;
+    $('#miniA').textContent = c.artista;
+    const mi = $('#miniVin img'); mi.hidden = !(d && d.art); if (d && d.art) mi.src = d.art;
+    $('#links').innerHTML = `<a href="${esc(spot(c))}" target="_blank" rel="noopener">Completa en Spotify</a>` + (d && d.apple ? `<a href="${esc(d.apple)}" target="_blank" rel="noopener">Apple Music</a>` : '');
+    if (d && d.prev) { audio.src = d.prev; audio.play().catch(() => {}); }
+    else {
+      audio.pause(); audio.removeAttribute('src');
+      $('#td').classList.add('play');
+      $('#links').insertAdjacentHTML('beforeend', '<span>El fragmento suena cuando la página está en internet.</span>');
+    }
+  });
+
+  // ---------- cartas ----------
+  let leidas = [];
+  try { leidas = JSON.parse(localStorage.getItem('cartas-leidas') || '[]'); } catch (e) {}
+  const pintaSobres = () => {
+    $('#sobres').innerHTML = (C.cartas || []).map((c, i) => `<button class="sobre${leidas.includes(i) ? ' leida' : ''}" data-s="${i}"><span class="solapa"></span><span class="sello">${corazon}</span><span class="lbl">${esc(c.sobre)}</span></button>`).join('');
+  };
+  pintaSobres();
+  $('#sobres').addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const i = +b.dataset.s, c = C.cartas[i];
+    $('#cartaT').textContent = c.sobre;
+    $('#cartaX').textContent = c.texto;
+    $('#cartaDe').textContent = C.de ? 'Te amo, ' + C.de : '';
+    $('#carta').showModal();
+    if (!leidas.includes(i)) { leidas.push(i); try { localStorage.setItem('cartas-leidas', JSON.stringify(leidas)); } catch (e) {} pintaSobres(); }
+  });
+
+  // ---------- notitas ----------
+  $('#notas').innerHTML = (C.notitas || []).map((t, i) => `<li style="--t:${['#ffd0e0','#ffb8d0','#ffe4ee','#ffc2d7'][i % 4]};--r:${giros[(i + 2) % 6]}deg">${esc(t)}</li>`).join('');
+
+  // ---------- despedida ----------
+  if (C.despedida) $('#despedida').textContent = C.despedida;
+  $('#firma').textContent = C.de ? '— ' + C.de : '';
+
+  // cerrar ventanas: botón × o tocando fuera
+  document.querySelectorAll('dialog').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
+  });
+}
+</script>
+</body>
+</html>
