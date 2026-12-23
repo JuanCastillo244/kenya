@@ -199,6 +199,7 @@ button:disabled{opacity:.5;cursor:wait}
     </div>`).join('');
 
     $('#cans').innerHTML = C.canciones.map((c, i) => `<div class="card">
+      <label class="chk" style="margin-top:0"><input type="checkbox" data-k="canciones.${i}.principal"${c.principal ? ' checked' : ''}> La principal (sale primero y en grande)</label>
       <div class="grid2">${campo(`canciones.${i}.titulo`, 'Título')}${campo(`canciones.${i}.artista`, 'Artista')}</div>
       ${campo(`canciones.${i}.porque`, 'Por qué me recuerda a ti', 'area')}
       <div class="grid2">${campo(`canciones.${i}.link`, 'Link de Spotify (opcional)')}${campo(`canciones.${i}.buscar`, 'Búsqueda especial (si sale otra portada)')}</div>
@@ -218,7 +219,11 @@ button:disabled{opacity:.5;cursor:wait}
   document.addEventListener('input', e => {
     if (!C) return;
     const k = e.target.dataset.k;
-    if (k) { set(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value); marca(); }
+    if (k) {
+      set(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+      if (/^canciones\.\d+\.principal$/.test(k) && e.target.checked) { C.canciones.forEach((c, i) => { if ('canciones.' + i + '.principal' !== k) delete c.principal; }); pinta(); }
+      marca();
+    }
     if (e.target.id === 'notitas') { C.notitas = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); marca(); }
   });
   const cambia = (arr, i, j) => { if (j >= 0 && j < arr.length) [arr[i], arr[j]] = [arr[j], arr[i]]; };

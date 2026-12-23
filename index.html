@@ -138,6 +138,14 @@ nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;borde
 .port b{display:block;font-size:17px;margin-top:12px;line-height:1.25}
 .port em{font-style:normal;opacity:.75;font-size:15px}
 #portadas q{display:block;font:600 20px/1.12 var(--hand);margin-top:6px;quotes:none;color:#ffb3cf}
+#portadas li.top{grid-column:1/-1;background:rgba(255,255,255,.08);border-radius:22px;padding:18px;margin-bottom:6px}
+.top .port{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;align-items:center}
+.top .cov{box-shadow:0 22px 36px -14px rgba(0,0,0,.7)}
+.top small{display:inline-block;background:var(--hot);color:#fff;font:700 13px/1 "Figtree",sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.top b{font:400 clamp(30px,4vw,44px)/1.05 var(--serif);margin:0}
+.top em{display:block;font-size:16px;margin-top:4px}
+.top q{font-size:clamp(22px,2.6vw,27px);line-height:1.15;margin-top:12px;color:#ffd0e1}
+@media(max-width:560px){.top .port{grid-template-columns:minmax(0,1fr)}.top .cov{max-width:300px}}
 </style>
 
 <section class="band musica" id="canciones">
@@ -377,7 +385,15 @@ window.__arranca = () => {
   const corto = t => t.length > 16 ? t.slice(0, 15) + '…' : t;
   const datos = [];
 
-  $('#portadas').innerHTML = canciones.map((c, i) => `<li><button class="port" data-c="${i}" aria-label="Escuchar ${esc(c.titulo)}"><span class="cov" style="--t:${tonos[i % 5]}"><span class="ft">${esc(c.titulo)}</span><i class="pl" aria-hidden="true"></i></span><b>${esc(c.titulo)}</b><em>${esc(c.artista)}</em></button>${c.porque ? `<q>${esc(c.porque)}</q>` : ''}</li>`).join('');
+  // la canción marcada como "principal" sale primero y en grande
+  const orden = canciones.map((c, i) => [c, i]).sort((x, y) => (y[0].principal ? 1 : 0) - (x[0].principal ? 1 : 0));
+  $('#portadas').innerHTML = orden.map(([c, i]) => {
+    const cov = `<span class="cov" style="--t:${tonos[i % 5]}"><span class="ft">${esc(c.titulo)}</span><i class="pl" aria-hidden="true"></i></span>`;
+    const q = c.porque ? `<q>${esc(c.porque)}</q>` : '';
+    return c.principal
+      ? `<li class="top"><button class="port" data-c="${i}" aria-label="Escuchar ${esc(c.titulo)}">${cov}<span><small>Nuestra canción</small><b>${esc(c.titulo)}</b><em>${esc(c.artista)}</em>${q}</span></button></li>`
+      : `<li><button class="port" data-c="${i}" aria-label="Escuchar ${esc(c.titulo)}">${cov}<b>${esc(c.titulo)}</b><em>${esc(c.artista)}</em></button>${q}</li>`;
+  }).join('');
 
   const itunes = (c, i) => new Promise(res => {
     const cb = '__cancion' + i, s = document.createElement('script');
