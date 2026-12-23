@@ -363,7 +363,16 @@ window.__arranca = () => {
   // La portada y el fragmento de 30 segundos (Apple elige la parte más reconocible, casi
   // siempre el coro) vienen del buscador público de iTunes cuando la página está en internet
   // o abierta desde tu compu. Si no se pueden cargar, queda un disco rosa y el link a Spotify.
-  const spot = c => c.link || 'https://open.spotify.com/search/' + encodeURIComponent(`${c.titulo} ${c.artista}`);
+  // Spotify: en iPhone y Android el link https abre la app directo en la canción (o la web si no la tienen);
+  // en computadora, spotify:track:… abre la app de escritorio, y queda el botón para escucharla en el navegador.
+  const sid = l => (String(l || '').match(/track[\/:]([A-Za-z0-9]{22})/) || [])[1];
+  const esCel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const spotWeb = c => sid(c.link) ? 'https://open.spotify.com/track/' + sid(c.link) : 'https://open.spotify.com/search/' + encodeURIComponent(`${c.titulo} ${c.artista}`);
+  const botonesSpotify = c => {
+    const web = esc(spotWeb(c)), id = sid(c.link);
+    if (esCel || !id) return `<a href="${web}" target="_blank" rel="noopener">Completa en Spotify</a>`;
+    return `<a href="spotify:track:${esc(id)}">Abrir en la app de Spotify</a><a href="${web}" target="_blank" rel="noopener">En el navegador</a>`;
+  };
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
   const corto = t => t.length > 16 ? t.slice(0, 15) + '…' : t;
   const datos = [];
@@ -377,16 +386,17 @@ window.__arranca = () => {
     window[cb] = d => {
       // elige la versión original: mismo título y artista, sin remix ni en vivo
       const rs = (d && d.results) || [], t = norm(c.titulo), a = norm(c.artista).split(' ')[0];
-      const extra = /remix|mix|live|en vivo|acustic|acoustic|version|instrumental|karaoke|sped|slowed/;
+      const extra = /remix|mix|live|en vivo|acustic|acoustic|version|instrumental|karaoke|sped|slowed|cover/;
       const puntos = r => {
         const n = norm(r.trackName), base = norm(String(r.trackName).replace(/[\(\[].*$/, ''));
         return (base === t ? 6 : n.startsWith(t) ? 3 : n.includes(t) ? 1 : 0) + (norm(r.artistName).includes(a) ? 4 : 0) - (extra.test(n) && !extra.test(t) ? 5 : 0);
       };
-      fin(rs.map(r => [puntos(r), r]).sort((x, y) => y[0] - x[0])[0]?.[1] || null);
+      const mejor = rs.map(r => [puntos(r), r]).sort((x, y) => y[0] - x[0]).find(([, r]) => norm(r.artistName).includes(a));
+      fin(mejor ? mejor[1] : null); // si no es del artista correcto, mejor no poner nada que poner un cover
     };
     s.onerror = () => fin(null);
     setTimeout(() => fin(null), 9000);
-    s.src = 'https://itunes.apple.com/search?' + new URLSearchParams({ term: c.buscar || `${c.artista} ${c.titulo}`, entity: 'song', limit: '10', country: C.pais || 'MX', callback: cb });
+    s.src = 'https://itunes.apple.com/search?' + new URLSearchParams({ term: c.buscar || `${c.artista} ${c.titulo}`, entity: 'song', limit: '10', country: c.pais || C.pais || 'MX', callback: cb });
     document.body.appendChild(s);
   });
   canciones.forEach((c, i) => itunes(c, i).then(r => {
@@ -425,7 +435,7 @@ window.__arranca = () => {
     $('#miniT').textContent = c.titulo;
     $('#miniA').textContent = c.artista;
     const mi = $('#miniVin img'); mi.hidden = !(d && d.art); if (d && d.art) mi.src = d.art;
-    $('#links').innerHTML = `<a href="${esc(spot(c))}" target="_blank" rel="noopener">Completa en Spotify</a>` + (d && d.apple ? `<a href="${esc(d.apple)}" target="_blank" rel="noopener">Apple Music</a>` : '');
+    $('#links').innerHTML = botonesSpotify(c) + (d && d.apple ? `<a href="${esc(d.apple)}" target="_blank" rel="noopener">Apple Music</a>` : '');
     if (d && d.prev) { audio.src = d.prev; audio.play().catch(() => {}); }
     else {
       audio.pause(); audio.removeAttribute('src');
