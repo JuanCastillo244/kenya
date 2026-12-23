@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel secreto</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#7d1747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#fff4f8;--ink:#4a0d2a;--mute:#8a3d5f;--deep:#7d1747;--hot:#ff3d7f;--line:#f3c0d2;--soft:#fcdbe7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;padding-bottom:110px}
+header{background:var(--deep);color:#ffe3ee;padding:26px max(4vw,16px) 22px}
+header h1{font:400 40px/1.05 "Instrument Serif",Georgia,serif;margin:0}
+header h1 i{color:#ffb3cf}
+header p{margin:8px 0 0;max-width:60ch;opacity:.9}
+main{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font:400 30px/1.1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;margin-top:16px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--deep);background:#fff;color:var(--deep);text-decoration:none}
+.pri{background:var(--hot);border-color:var(--hot);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gal{margin-top:20px}
+.gal-t{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+.gal-t>div{flex:1 1 220px}
+.foto{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px}
+.foto img{width:84px;height:106px;object-fit:cover;object-position:50% 30%;border-radius:6px;background:var(--soft)}
+.foto label{margin-top:0}
+.foto .fila{margin-top:8px}
+.foto .fila button{min-height:40px;padding:4px 12px}
+.foto select{width:auto;flex:1 1 120px;padding:8px 10px}
+.card{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.aviso{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.aviso ol{margin:6px 0 0;padding-left:20px}
+.aviso a{color:var(--deep);font-weight:600}
+.nota{font-size:14px;color:var(--mute);margin:6px 0 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 20px rgba(74,13,42,.08);padding:12px max(4vw,16px) max(12px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#estado{flex:1 1 200px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Panel <i>secreto</i></h1>
+  <p>Aquí cambias pies de foto, galerías, canciones, cartas y textos de la página de Kenya. Al guardar se sube directo a GitHub y en uno o dos minutos ya se ve.</p>
+</header>
+
+<main>
+  <section id="llave">
+    <h2>Tu llave de GitHub</h2>
+    <div class="aviso">
+      Solo la necesitas una vez por dispositivo. Para sacarla:
+      <ol>
+        <li>Entra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Ponle un nombre (por ejemplo, “panel kenya”) y elige cuándo vence.</li>
+        <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>kenya</b>.</li>
+        <li>En <b>Permissions → Repository permissions</b>, pon <b>Contents</b> en <b>Read and write</b>.</li>
+        <li>Dale <b>Generate token</b>, cópialo y pégalo aquí abajo.</li>
+      </ol>
+    </div>
+    <label for="token">Llave (token)</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="fila" style="margin-top:10px">
+      <button id="guardarLlave">Recordar en este dispositivo</button>
+      <button id="olvidar">Olvidar llave</button>
+    </div>
+    <p class="nota">La llave se queda solo en este navegador. Sin ella nadie puede cambiar nada, aunque encuentre este panel.</p>
+  </section>
+
+  <section>
+    <h2>Portada y textos</h2>
+    <div id="gen"></div>
+  </section>
+
+  <section>
+    <h2>Fotos</h2>
+    <div class="card">
+      <label for="subir">Subir fotos nuevas</label>
+      <input id="subir" type="file" accept="image/*" multiple>
+      <label for="subirGal">¿A qué galería?</label>
+      <select id="subirGal"></select>
+      <p class="nota">Se achican solas para que la página cargue rápido, y se guardan en cuanto terminan de subir.</p>
+    </div>
+    <div id="gals"></div>
+    <div class="fila" style="margin-top:12px"><button id="nuevaGal">Agregar galería</button></div>
+  </section>
+
+  <section>
+    <h2>Canciones</h2>
+    <p class="nota" style="margin:0 0 12px">La portada y el fragmento se buscan solos con el título y el artista.</p>
+    <div id="cans"></div>
+    <button id="nuevaCan">Agregar canción</button>
+  </section>
+
+  <section>
+    <h2>Cartas</h2>
+    <div id="cars"></div>
+    <button id="nuevaCar">Agregar carta</button>
+  </section>
+
+  <section>
+    <h2>Notitas</h2>
+    <label for="notitas">Una notita por renglón</label>
+    <textarea id="notitas" rows="8"></textarea>
+  </section>
+</main>
+
+<div class="barra">
+  <span id="estado" role="status">Cargando…</span>
+  <a class="btn" href="./" target="_blank" rel="noopener">Ver página</a>
+  <button class="pri" id="guardar">Guardar cambios</button>
+</div>
+
+<script>
+{
+  const REPO = 'JuanCastillo244/kenya';
+  const API = 'https://api.github.com/repos/' + REPO + '/contents/';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const estado = t => { $('#estado').textContent = t; };
+  let C = null, sha = null, cambios = false;
+  const prev = {};
+
+  // ---------- llave ----------
+  try { $('#token').value = localStorage.getItem('kenya-llave') || ''; } catch (e) {}
+  const llave = () => $('#token').value.trim();
+  $('#guardarLlave').addEventListener('click', () => {
+    try { localStorage.setItem('kenya-llave', llave()); estado('Llave guardada en este dispositivo.'); }
+    catch (e) { estado('Este navegador no deja recordarla: pégala cada vez.'); }
+    if (!cambios) cargar();
+  });
+  $('#olvidar').addEventListener('click', () => {
+    try { localStorage.removeItem('kenya-llave'); } catch (e) {}
+    $('#token').value = ''; estado('Llave borrada de este dispositivo.');
+  });
+
+  // ---------- GitHub ----------
+  const gh = async (ruta, opts = {}) => {
+    const r = await fetch(API + ruta, { ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + llave(), 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(
+      r.status === 401 ? 'la llave no sirve o ya venció.' :
+      r.status === 403 || r.status === 404 ? 'la llave no tiene permiso de escribir en el repositorio kenya.' :
+      r.status === 409 || r.status === 422 ? 'el archivo cambió mientras editabas; recarga el panel.' :
+      (j.message || 'error ' + r.status));
+    return j;
+  };
+  const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const deB64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const lee = txt => { const w = {}; new Function('window', txt)(w); return w.CONTENIDO; };
+
+  async function cargar() {
+    try {
+      if (llave()) { const j = await gh('contenido.js?ref=main'); sha = j.sha; C = lee(deB64(j.content)); }
+      else C = lee(await fetch('contenido.js?v=' + Date.now()).then(r => r.text()));
+      C.galerias = C.galerias || []; C.canciones = C.canciones || []; C.cartas = C.cartas || []; C.notitas = C.notitas || [];
+      pinta(); cambios = false;
+      estado(llave() ? 'Listo. Cambia lo que quieras y dale Guardar.' : 'Puedes ver todo, pero pega tu llave arriba para poder guardar.');
+    } catch (e) { estado('No pude cargar el contenido: ' + e.message); }
+  }
+
+  // ---------- pintar el formulario ----------
+  const get = p => p.split('.').reduce((o, k) => (o == null ? o : o[k]), C);
+  const set = (p, v) => { const ks = p.split('.'), u = ks.pop(); ks.reduce((o, k) => o[k], C)[u] = v; };
+  const campo = (p, etiqueta, tipo) => {
+    const id = 'f-' + p.replace(/\./g, '-'), v = get(p) ?? '';
+    return `<label for="${id}">${etiqueta}</label>` + (tipo === 'area'
+      ? `<textarea id="${id}" data-k="${p}">${esc(v)}</textarea>`
+      : `<input id="${id}" data-k="${p}" value="${esc(v)}"${tipo === 'date' ? ' type="date"' : ''}>`);
+  };
+  const opciones = sel => C.galerias.map((g, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(g.titulo || 'Galería ' + (i + 1))}</option>`).join('');
+
+  function pinta() {
+    $('#gen').innerHTML = campo('frase', 'Frase de la portada') + campo('intro', 'Texto de bienvenida', 'area') +
+      campo('desde', 'Fecha en que empezaron', 'date') + campo('despedida', 'Despedida del final', 'area') +
+      `<label class="chk"><input type="checkbox" data-k="ejemplo"${C.ejemplo ? ' checked' : ''}> Mostrar la etiqueta de “contenido de ejemplo”</label>`;
+
+    $('#subirGal').innerHTML = opciones(0);
+    $('#gals').innerHTML = C.galerias.map((g, gi) => `<div class="gal">
+      <div class="gal-t"><div>${campo(`galerias.${gi}.titulo`, 'Nombre de la galería')}</div><button data-a="quitarGal" data-p="${gi}">Quitar galería</button></div>
+      ${g.fotos.map((f, fi) => `<div class="foto"><img src="${esc(prev[f.src] || f.src)}" alt="" loading="lazy"><div>
+        ${campo(`galerias.${gi}.fotos.${fi}.pie`, 'Pie de foto')}
+        <div class="fila"><button data-a="sube" data-p="${gi}.${fi}" aria-label="Subir foto">↑</button><button data-a="baja" data-p="${gi}.${fi}" aria-label="Bajar foto">↓</button>
+        <select data-a="mover" data-p="${gi}.${fi}" aria-label="Mover a otra galería">${opciones(gi)}</select>
+        <button data-a="quitarFoto" data-p="${gi}.${fi}">Quitar</button></div></div></div>`).join('') || '<p class="nota">Sin fotos todavía.</p>'}
+    </div>`).join('');
+
+    $('#cans').innerHTML = C.canciones.map((c, i) => `<div class="card">
+      <div class="grid2">${campo(`canciones.${i}.titulo`, 'Título')}${campo(`canciones.${i}.artista`, 'Artista')}</div>
+      ${campo(`canciones.${i}.porque`, 'Por qué me recuerda a ti', 'area')}
+      <div class="grid2">${campo(`canciones.${i}.link`, 'Link de Spotify (opcional)')}${campo(`canciones.${i}.buscar`, 'Búsqueda especial (si sale otra portada)')}</div>
+      <div class="fila" style="margin-top:10px"><button data-a="subeCan" data-p="${i}" aria-label="Subir canción">↑</button><button data-a="bajaCan" data-p="${i}" aria-label="Bajar canción">↓</button><button data-a="quitarCan" data-p="${i}">Quitar canción</button></div>
+    </div>`).join('');
+
+    $('#cars').innerHTML = C.cartas.map((c, i) => `<div class="card">
+      ${campo(`cartas.${i}.sobre`, 'Lo que dice el sobre')}${campo(`cartas.${i}.texto`, 'La carta', 'area')}
+      <div class="fila" style="margin-top:10px"><button data-a="subeCar" data-p="${i}" aria-label="Subir carta">↑</button><button data-a="bajaCar" data-p="${i}" aria-label="Bajar carta">↓</button><button data-a="quitarCar" data-p="${i}">Quitar carta</button></div>
+    </div>`).join('');
+
+    $('#notitas').value = C.notitas.join('\n');
+  }
+
+  // ---------- editar ----------
+  const marca = () => { cambios = true; estado('Tienes cambios sin guardar.'); };
+  document.addEventListener('input', e => {
+    if (!C) return;
+    const k = e.target.dataset.k;
+    if (k) { set(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value); marca(); }
+    if (e.target.id === 'notitas') { C.notitas = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); marca(); }
+  });
+  const cambia = (arr, i, j) => { if (j >= 0 && j < arr.length) [arr[i], arr[j]] = [arr[j], arr[i]]; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b || !C) return;
+    const a = b.dataset.a, [x, y] = b.dataset.p.split('.').map(Number);
+    if (a === 'sube') cambia(C.galerias[x].fotos, y, y - 1);
+    if (a === 'baja') cambia(C.galerias[x].fotos, y, y + 1);
+    if (a === 'quitarFoto') C.galerias[x].fotos.splice(y, 1);
+    if (a === 'quitarGal') { if (C.galerias[x].fotos.length && !confirm('Esta galería tiene fotos. ¿Quitarla de la página?')) return; C.galerias.splice(x, 1); }
+    if (a === 'subeCan') cambia(C.canciones, x, x - 1);
+    if (a === 'bajaCan') cambia(C.canciones, x, x + 1);
+    if (a === 'quitarCan') C.canciones.splice(x, 1);
+    if (a === 'subeCar') cambia(C.cartas, x, x - 1);
+    if (a === 'bajaCar') cambia(C.cartas, x, x + 1);
+    if (a === 'quitarCar') C.cartas.splice(x, 1);
+    pinta(); marca();
+  });
+  document.addEventListener('change', e => {
+    const s = e.target; if (s.dataset.a !== 'mover' || !C) return;
+    const [x, y] = s.dataset.p.split('.').map(Number), a = +s.value;
+    if (a === x) return;
+    C.galerias[a].fotos.push(C.galerias[x].fotos.splice(y, 1)[0]);
+    pinta(); marca();
+  });
+  $('#nuevaGal').addEventListener('click', () => { if (!C) return; C.galerias.push({ titulo: 'Nueva galería', fotos: [] }); pinta(); marca(); });
+  $('#nuevaCan').addEventListener('click', () => { if (!C) return; C.canciones.push({ titulo: '', artista: '', link: '', porque: '' }); pinta(); marca(); });
+  $('#nuevaCar').addEventListener('click', () => { if (!C) return; C.cartas.push({ sobre: 'Ábrela cuando…', texto: '' }); pinta(); marca(); });
+
+  // ---------- fotos nuevas ----------
+  const achica = file => new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? ok({ b, url }) : mal(new Error('no pude leer la foto')), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => mal(new Error('ese archivo no es una foto que este navegador pueda abrir'));
+    img.src = url;
+  });
+  $('#subir').addEventListener('change', async e => {
+    const archivos = [...e.target.files]; if (!archivos.length || !C) return;
+    if (!llave()) { estado('Primero pega tu llave arriba.'); $('#token').focus(); e.target.value = ''; return; }
+    const gi = +$('#subirGal').value || 0;
+    try {
+      for (let n = 0; n < archivos.length; n++) {
+        estado(`Subiendo foto ${n + 1} de ${archivos.length}…`);
+        const { b, url } = await achica(archivos[n]);
+        const nombre = `fotos/n${Date.now()}-${n}.jpg`;
+        await gh(nombre, { method: 'PUT', body: JSON.stringify({ message: 'Foto nueva desde el panel', content: b64(new Uint8Array(await b.arrayBuffer())), branch: 'main' }) });
+        prev[nombre] = url;
+        C.galerias[gi].fotos.push({ src: nombre, pie: '' });
+      }
+      pinta();
+      await guardar('Fotos nuevas en la galería');
+    } catch (err) { estado('No se pudo subir: ' + err.message); }
+    e.target.value = '';
+  });
+
+  // ---------- guardar ----------
+  const encabezado = '/* Contenido de la página de Kenya.\n   Lo más fácil es editarlo desde editar.html (el panel secreto),\n   pero también se puede cambiar aquí a mano. */\n\n';
+  async function guardar(mensaje) {
+    if (!C) return;
+    if (!llave()) { estado('Pega tu llave arriba para poder guardar.'); $('#token').focus(); return; }
+    $('#guardar').disabled = true; estado('Guardando…');
+    try {
+      if (!sha) sha = (await gh('contenido.js?ref=main')).sha;
+      const txt = encabezado + 'window.CONTENIDO = ' + JSON.stringify(C, null, 2) + ';\n';
+      const r = await gh('contenido.js', { method: 'PUT', body: JSON.stringify({ message: mensaje || 'Cambios desde el panel', content: b64(new TextEncoder().encode(txt)), sha, branch: 'main' }) });
+      sha = r.content.sha; cambios = false;
+      estado('Guardado. En uno o dos minutos ya se ve en la página.');
+    } catch (err) { estado('No se guardó: ' + err.message); }
+    $('#guardar').disabled = false;
+  }
+  $('#guardar').addEventListener('click', () => guardar());
+  addEventListener('beforeunload', e => { if (cambios) { e.preventDefault(); e.returnValue = ''; } });
+
+  cargar();
+}
+</script>
+</body>
+</html>

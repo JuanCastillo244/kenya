@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 
 <style>
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:18px max(5vw,16px) 0;max-width:calc(1180px + 10vw);margin-inline:auto}
-nav b{font:400 30px/1 var(--serif);font-style:italic;margin-right:auto}
+nav b{font:400 30px/1 var(--serif);font-style:italic;margin-right:auto;-webkit-user-select:none;user-select:none}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;border-bottom:2px solid transparent}
 @media(hover:hover){nav a:hover{border-color:var(--hot)}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(24px,4vw,48px)}
@@ -301,9 +301,8 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </dialog>
 
-<script src="contenido.js"></script>
 <script>
-{
+window.__arranca = () => {
   const C = window.CONTENIDO || {};
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -463,6 +462,20 @@ body:has(dialog[open]){overflow:hidden}
   document.querySelectorAll('dialog').forEach(d => {
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
   });
+
+  // acceso secreto al panel: tocar 5 veces "K & J" arriba a la izquierda
+  let toques = 0, reloj;
+  document.querySelector('nav b').addEventListener('click', () => {
+    toques++; clearTimeout(reloj); reloj = setTimeout(() => { toques = 0; }, 1500);
+    if (toques >= 5) location.href = 'editar.html';
+  });
+};
+{
+  // carga contenido.js siempre fresco, para que los cambios del panel se vean luego luego
+  const s = document.createElement('script');
+  s.src = 'contenido.js?v=' + Date.now();
+  s.onload = s.onerror = () => window.__arranca();
+  document.body.appendChild(s);
 }
 </script>
 </body>
