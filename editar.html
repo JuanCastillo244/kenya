@@ -203,6 +203,7 @@ button:disabled{opacity:.5;cursor:wait}
       <div class="grid2">${campo(`canciones.${i}.titulo`, 'Título')}${campo(`canciones.${i}.artista`, 'Artista')}</div>
       ${campo(`canciones.${i}.porque`, 'Por qué me recuerda a ti', 'area')}
       <div class="grid2">${campo(`canciones.${i}.link`, 'Link de Spotify (opcional)')}${campo(`canciones.${i}.buscar`, 'Búsqueda especial (si sale otra portada)')}</div>
+      <div class="grid2">${campo(`canciones.${i}.youtube`, 'Video de YouTube (opcional, para escoger la parte)')}${campo(`canciones.${i}.inicio`, 'Empieza en (por ejemplo 1:14)')}</div>
       <div class="fila" style="margin-top:10px"><button data-a="subeCan" data-p="${i}" aria-label="Subir canción">↑</button><button data-a="bajaCan" data-p="${i}" aria-label="Bajar canción">↓</button><button data-a="quitarCan" data-p="${i}">Quitar canción</button></div>
     </div>`).join('');
 
@@ -220,7 +221,9 @@ button:disabled{opacity:.5;cursor:wait}
     if (!C) return;
     const k = e.target.dataset.k;
     if (k) {
-      set(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+      let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      if (/\.youtube$/.test(k)) { const m = String(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); if (m) v = m[1]; }
+      set(k, v);
       if (/^canciones\.\d+\.principal$/.test(k) && e.target.checked) { C.canciones.forEach((c, i) => { if ('canciones.' + i + '.principal' !== k) delete c.principal; }); pinta(); }
       marca();
     }

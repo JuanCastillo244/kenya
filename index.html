@@ -125,6 +125,10 @@ nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;borde
 #links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--hot);color:#fff;font-weight:700;text-decoration:none}
 #links a + a{background:rgba(255,255,255,.12)}
 #links span{opacity:.85}
+#ytCaja{height:0;overflow:hidden;border-radius:14px;margin-top:16px;background:#1a0810}
+#ytCaja.ver{height:auto;aspect-ratio:16/9}
+#ytCaja iframe{display:block;width:100%;height:100%;border:0}
+#ytTip{margin:10px 0 0;font:700 22px/1.15 var(--hand);color:#ffb3cf}
 #portadas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:30px 22px}
 .port{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}
 .cov{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle,#ffe3ee 0 3%,var(--t) 4% 24%,#1a0810 25%),repeating-radial-gradient(circle,#1a0810 0 3px,#2e1220 3px 5px);box-shadow:0 18px 26px -14px rgba(0,0,0,.6);transition:transform .25s}
@@ -184,6 +188,8 @@ nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 0;borde
         <p id="ahora">elige una canción</p>
         <div class="barra"><i id="prog"></i></div>
         <div id="links"></div>
+        <div id="ytCaja"><div id="yt"></div></div>
+        <p id="ytTip" hidden>Si no empieza solita, dale play al video.</p>
       </div>
       <ul id="portadas"></ul>
     </div>
@@ -422,12 +428,43 @@ window.__arranca = () => {
   }));
 
   const audio = new Audio();
-  let cur = -1;
+  let cur = -1, modo = 'audio';
+
+  // Canciones con "youtube" e "inicio": suenan desde ese segundo con el reproductor oficial de YouTube
+  // (el fragmento de Apple no deja escoger la parte). Si YouTube no carga, se usa el fragmento normal.
+  const segundos = v => { const p = String(v || 0).split(':').map(Number); return p.length > 1 ? p[0] * 60 + (p[1] || 0) : p[0] || 0; };
+  let yt = null, ytListo = false, ytSuena = false, ytVideo = '', ytAviso;
+  const conYT = canciones.find(c => c.youtube);
+  if (conYT) {
+    window.onYouTubeIframeAPIReady = () => {
+      ytVideo = conYT.youtube;
+      yt = new YT.Player('yt', {
+        videoId: ytVideo, width: '100%', height: '100%',
+        playerVars: { start: Math.floor(segundos(conYT.inicio)), playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { ytListo = true; },
+          onStateChange: ev => {
+            ytSuena = ev.data === 1 || ev.data === 3;
+            if (ytSuena) { $('#ytTip').hidden = true; clearTimeout(ytAviso); if (!audio.paused) audio.pause(); modo = 'yt'; }
+            if (ev.data === 0) $('#prog').style.width = $('#miniP').style.width = '0%';
+            pinta();
+          }
+        }
+      });
+    };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }
+  setInterval(() => {
+    if (modo !== 'yt' || !ytListo || !ytSuena) return;
+    const t = yt.getCurrentTime(), D = yt.getDuration();
+    if (D) $('#prog').style.width = $('#miniP').style.width = (t / D * 100) + '%';
+  }, 500);
+
   const pinta = () => {
-    const suena = cur >= 0 && !audio.paused;
+    const suena = cur >= 0 && (modo === 'yt' ? ytSuena : !audio.paused);
     document.querySelectorAll('.port').forEach(b => b.classList.toggle('on', suena && +b.dataset.c === cur));
     $('#td').classList.toggle('play', suena);
-    const hay = !!(datos[cur] && datos[cur].prev);
+    const hay = modo === 'yt' ? cur >= 0 : !!(datos[cur] && datos[cur].prev);
     $('#mini').classList.toggle('ver', hay);
     $('#mini').classList.toggle('suena', suena);
     document.body.classList.toggle('con-mini', hay);
@@ -436,13 +473,18 @@ window.__arranca = () => {
   audio.addEventListener('pause', pinta);
   audio.addEventListener('ended', () => { $('#prog').style.width = $('#miniP').style.width = '0%'; pinta(); });
   audio.addEventListener('timeupdate', () => { if (audio.duration) $('#prog').style.width = $('#miniP').style.width = (audio.currentTime / audio.duration * 100) + '%'; });
-  $('#miniB').addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+  $('#miniB').addEventListener('click', () => {
+    if (modo === 'yt' && ytListo) { if (ytSuena) yt.pauseVideo(); else yt.playVideo(); return; }
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  });
   $('#miniTx').addEventListener('click', () => $('#canciones').scrollIntoView({ behavior: 'smooth' }));
 
   $('#portadas').addEventListener('click', e => {
     const b = e.target.closest('[data-c]'); if (!b) return;
     const i = +b.dataset.c, c = canciones[i], d = datos[i];
-    if (i === cur && d && d.prev) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return; }
+    const usaYT = !!(c.youtube && ytListo);
+    if (i === cur && usaYT && modo === 'yt') { if (ytSuena) yt.pauseVideo(); else yt.playVideo(); return; }
+    if (i === cur && !usaYT && d && d.prev) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return; }
     cur = i;
     $('#recT').textContent = corto(c.titulo);
     $('#recImg').setAttribute('href', (d && d.art) || '');
@@ -452,6 +494,17 @@ window.__arranca = () => {
     $('#miniA').textContent = c.artista;
     const mi = $('#miniVin img'); mi.hidden = !(d && d.art); if (d && d.art) mi.src = d.art;
     $('#links').innerHTML = botonesSpotify(c) + (d && d.apple ? `<a href="${esc(d.apple)}" target="_blank" rel="noopener">Apple Music</a>` : '');
+    if (usaYT) {
+      modo = 'yt'; audio.pause();
+      $('#ytCaja').classList.add('ver');
+      if (ytVideo !== c.youtube) { ytVideo = c.youtube; yt.loadVideoById({ videoId: c.youtube, startSeconds: segundos(c.inicio) }); }
+      else { yt.seekTo(segundos(c.inicio), true); yt.playVideo(); }
+      clearTimeout(ytAviso); ytAviso = setTimeout(() => { if (!ytSuena) $('#ytTip').hidden = false; }, 2500);
+      pinta(); return;
+    }
+    modo = 'audio'; $('#ytTip').hidden = true;
+    if (ytListo) yt.pauseVideo();
+    $('#ytCaja').classList.remove('ver');
     if (d && d.prev) { audio.src = d.prev; audio.play().catch(() => {}); }
     else {
       audio.pause(); audio.removeAttribute('src');
